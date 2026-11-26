@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefenen toonladders klas 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustig en bemoedigend, voor 15-jarigen die zelf oefenen; elke fout krijgt uitleg, nooit een oordeel.
+   IDEA: een oefenschrift dat naast de piano ligt: notenbalk en klavier zijn het werkvlak.
+   PICTURE: in elke oefening is de notenbalk of het klavier zelf het beeld, groot en klikbaar.
+   COLOUR and TYPE: wit papier, donkerblauwe inkt, schoolblauw #2f7fa8 als hoofdkleur, goud #d89214 voor aanduidingen; Lexend titels, Atkinson Hyperlegible tekst.
+   LAYOUT: titelband met sprongrij naar de zes onderdelen, daaronder één kolom kaarten van max 880px. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0f1620);--card:light-dark(#ffffff,#172230);--ink:light-dark(#1b2432,#e6edf5);--soft:light-dark(#5a6778,#9fb0c3);--line:light-dark(#d8dee6,#2b3a4d);--blue:light-dark(#2f7fa8,#6cb6dc);--blueBg:light-dark(#e6f2f8,#173246);--gold:#d89214;--ok:light-dark(#3f6b1f,#9fd36f);--okBg:light-dark(#eef6e6,#1d2f17);--bad:light-dark(#c23a2b,#ff8a7a);--badBg:light-dark(#fdeeec,#3a1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+header{background:var(--blue);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) 20px}
+header .in,main{max-width:880px;margin:0 auto}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{max-width:62ch;margin:.6em 0 0;opacity:.95}
+.score{display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);border-radius:99px;padding:6px 14px;font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:880px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--blueBg)}
+nav a b{color:var(--blue);margin-right:4px}
+main{padding:20px max(5vw,16px) 60px}
+html{scroll-padding-top:64px}
+section{margin-top:34px}
+section>h2{font-size:28px;margin-bottom:6px}
+section>h2 span{color:var(--gold)}
+.intro{color:var(--soft);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px);margin-top:14px}
+.card h3{font-size:19px;margin-bottom:6px}
+.q{margin:.3em 0 .8em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,.hit:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+button.play{background:var(--blueBg);border-color:var(--blue);color:var(--ink);font-weight:700}
+button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+button.ghost{border-style:dashed;color:var(--soft)}
+button:disabled{opacity:.45;cursor:default}
+.fb{margin-top:12px;border-radius:10px;padding:12px 16px;display:none}
+.fb.ok{display:block;background:var(--okBg);border-left:5px solid var(--ok)}
+.fb.bad{display:block;background:var(--badBg);border-left:5px solid var(--bad)}
+.fb b.t{display:block;margin-bottom:4px}
+.fb ul{margin:.3em 0;padding-left:1.2em}
+.staff{background:#fff;border-radius:10px;padding:4px;border:1px solid var(--line)}
+.staff svg{display:block;width:100%;height:auto}
+.hit{cursor:pointer}
+.piano{overflow-x:auto;padding-bottom:4px}
+.piano svg{display:block;min-width:520px;width:100%;height:auto}
+.pat{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:12px 0}
+.pat .tr{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--blueBg);font-weight:700}
+.pat button{min-width:50px;padding:6px}
+.pat button.good{border-color:var(--ok);background:var(--okBg)}
+.pat button.wrong{border-color:var(--bad);background:var(--badBg)}
+.small{font-size:14px;color:var(--soft)}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tf:first-child{border-top:0}
+.tf .ex{grid-column:1/-1;display:none;font-size:15px;padding:8px 12px;border-radius:8px}
+.tf .ex.ok{display:block;background:var(--okBg)}.tf .ex.bad{display:block;background:var(--badBg)}
+.rule{background:var(--blueBg);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0}
+footer{max-width:880px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px}
+@media(max-width:600px){section>h2{font-size:24px}.pat .tr{width:34px;height:34px}.pat button{min-width:44px}}
+@media(prefers-reduced-motion:no-preference){.fb{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-4px)}}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Oefenen voor de toets toonladders</h1>
+  <p>Hier oefen je alles wat op de toets komt: luisteren, hele en halve tonen, het klavier, de voortekening, toonladders in het notenschrift en de begrippen. Elke oefening wordt meteen verbeterd. Maak je een fout, dan lees je waarom. Met <b>Nieuwe oefening</b> krijg je telkens een andere opgave.</p>
+  <span class="score" id="score">Nog niets geoefend</span>
+</div></header>
+<nav><div class="scroll">
+  <a href="#luisteren"><b>1</b>Luisteren</a><a href="#patroon"><b>2</b>Hele en halve tonen</a><a href="#klavier"><b>3</b>Klavier</a><a href="#voortekening"><b>4</b>Voortekening</a><a href="#notenschrift"><b>5</b>Notenschrift</a><a href="#begrippen"><b>6</b>Begrippen</a>
+</div></nav>
+<main>
+
+<section id="luisteren">
+  <h2><span>1</span> Luisteren</h2>
+  <p class="intro">Zet je geluid aan, liefst met oortjes of een koptelefoon. Je mag elk fragment zo vaak beluisteren als je wil.</p>
+  <div class="card" id="c1a">
+    <h3>a) Ionisch of aeolisch?</h3>
+    <p class="q">Beluister het fragment. Klinkt het ionisch (helder) of aeolisch (donkerder)?</p>
+    <div class="row"><button class="play" data-a="play">▶ Speel af</button></div>
+    <div class="row"><button data-a="ans" data-v="ionisch">ionisch</button><button data-a="ans" data-v="aeolisch">aeolisch</button></div>
+    <div class="fb"></div>
+    <div class="row"><button class="ghost" data-a="new">Nieuwe oefening</button></div>
+  </div>
+  <div class="card" id="c1b">
+    <h3>b) Wie houdt rekening met de voortekening?</h3>
+    <p class="q">Je hoort deze melodie twee keer. Eén versie vergeet de voortekening. Welke versie klopt met de partituur?</p>
+    <div class="staff"></div>
+    <div class="row"><button class="play" data-a="v1">▶ Versie 1</button><button class="play" data-a="v2">▶ Versie 2</button></div>
+    <div class="row"><span>Deze versie klopt:</span><button data-a="ans" data-v="1">versie 1</button><button data-a="ans" data-v="2">versie 2</button></div>
+    <div class="fb"></div>
+    <div class="row"><button class="ghost" data-a="new">Nieuwe oefening</button></div>
+  </div>
+</section>
+
+<section id="patroon">
+  <h2><span>2</span> Hele en halve tonen</h2>
+  <p class="intro">Klik tussen de trappen tot er het juiste staat: <b>1</b> (hele toon) of <b>½</b> (halve toon).</p>
+  <div class="card" id="c2">
+    <p class="q"></p>
+    <div class="pat"></div>
+    <div class="row"><button class="main" data-a="check">Controleer</button></div>
+    <div class="fb"></div>
+    <div class="row"><button class="ghost" data-a="new">Nieuwe oefening</button></div>
+  </div>
+</section>
+
+<section id="klavier">
+  <h2><span>3</span> Op het klavier</h2>
+  <p class="intro">Klik de toetsen in volgorde aan, van trap 1 tot trap 8. Je hoort elke toets die je aanklikt.</p>
+  <div class="card" id="c3">
+    <h3 class="q"></h3>
+    <div class="piano"></div>
+    <div class="row"><button data-a="undo">↶ Laatste wissen</button><button data-a="reset">Opnieuw</button><button class="main" data-a="check" disabled>Controleer</button><button class="play" data-a="hear">▶ Speel mijn toonladder</button></div>
+    <div class="fb" data-f="a"></div>
+    <div class="part2" hidden>
+      <p class="q p2q"></p><div class="row p2"></div><div class="fb" data-f="b"></div>
+    </div>
+    <div class="part3" hidden>
+      <p class="q p3q"></p><div class="row p3"></div><div class="fb" data-f="c"></div>
+    </div>
+    <div class="row"><button class="ghost" data-a="new">Nieuwe oefening</button></div>
+  </div>
+</section>
+
+<section id="voortekening">
+  <h2><span>4</span> De voortekening</h2>
+  <p class="intro">Een ♯ of ♭ vooraan op de notenbalk geldt voor die noot, in elke hoogte, in het hele stuk.</p>
+  <div class="card" id="c4a">
+    <h3>a) Welke noten krijgen een ♯ of ♭?</h3>
+    <div class="staff"></div>
+    <p class="q">Duid alle noten aan die door deze voortekening veranderen.</p>
+    <div class="row sig"></div>
+    <div class="row"><button class="main" data-a="check">Controleer</button></div>
+    <div class="fb"></div>
+    <div class="row"><button class="ghost" data-a="new">Nieuwe oefening</button></div>
+  </div>
+  <div class="card" id="c4b">
+    <h3>b) Een melodie met voortekening</h3>
+    <div class="staff"></div>
+    <p class="q">1. Klik op alle noten die door de voortekening veranderen. <span class="small">Let op: ook in een andere hoogte!</span></p>
+    <p class="q">2. In welke toonaard staat deze melodie? Kijk naar de voortekening en naar de laatste noot.</p>
+    <div class="row"><select class="g" aria-label="grondtoon"></select><select class="m" aria-label="ionisch of aeolisch"><option value="">kies…</option><option>ionisch</option><option>aeolisch</option></select><button class="play" data-a="play">▶ Beluister</button></div>
+    <div class="row"><button class="main" data-a="check">Controleer</button></div>
+    <div class="fb"></div>
+    <div class="row"><button class="ghost" data-a="new">Nieuwe oefening</button></div>
+  </div>
+  <div class="card" id="c4c">
+    <h3>c) Welke voortekening hoort bij deze toonladder?</h3>
+    <p class="q"></p>
+    <div class="row sig"></div>
+    <div class="row"><button data-a="none">geen ♯ of ♭</button><button class="main" data-a="check">Controleer</button></div>
+    <div class="fb"></div>
+    <div class="row"><button class="ghost" data-a="new">Nieuwe oefening</button></div>
+  </div>
+</section>
+
+<section id="notenschrift">
+  <h2><span>5</span> Toonladders in het notenschrift</h2>
+  <p class="intro">Trap 1 is de grondtoon. Daalt de toonladder, dan staat trap 1 onderaan, als laatste noot.</p>
+  <div class="card" id="c5">
+    <div class="staff"></div>
+    <p class="q dir"></p>
+    <p class="q">1. Welke toonladder is dit?</p>
+    <div class="row"><select class="g" aria-label="grondtoon"></select><select class="m" aria-label="ionisch of aeolisch"><option value="">kies…</option><option>ionisch</option><option>aeolisch</option></select><button class="play" data-a="play">▶ Beluister</button></div>
+    <p class="q">2. Tussen welke trappen liggen de twee halve tonen? Duid er twee aan.</p>
+    <div class="row gaps"></div>
+    <div class="row"><button class="main" data-a="check">Controleer</button></div>
+    <div class="fb"></div>
+    <div class="row"><button class="ghost" data-a="new">Nieuwe oefening</button></div>
+  </div>
+</section>
+
+<section id="begrippen">
+  <h2><span>6</span> Begrippen</h2>
+  <p class="intro">Juist of fout? Je krijgt meteen de uitleg.</p>
+  <div class="card" id="c6">
+    <div class="list"></div>
+    <div class="row"><button class="ghost" data-a="new">Drie nieuwe zinnen</button></div>
+  </div>
+</section>
+</main>
+<footer>Klaar met oefenen? Kijk ook je checklist "Klaar voor de toets?" achteraan de taak van les 7 na. Notennamen: do, re, mi, fa, sol, la, si.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vexflow/3.0.8/vexflow-min.js"></script>
+<script>
+{
+/* ---------- muziektheorie ---------- */
+const SEMI=[0,2,4,5,7,9,11], NAMES=['do','re','mi','fa','sol','la','si'], EN=['c','d','e','f','g','a','b'];
+const PAT={ionisch:[2,2,1,2,2,2,1],aeolisch:[2,1,2,2,1,2,2]};
+const HALF={ionisch:[2,6],aeolisch:[1,4]}; // index van de stap (0 = trap 1–2)
+const TON={ionisch:[[0,0],[4,0],[1,0],[3,0],[6,-1]],aeolisch:[[5,0],[2,0],[6,0],[1,0],[4,0]]};
+const SH_ORDER=[3,0,4], FL_ORDER=[6,2,5];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const nm=n=>NAMES[n.l]+(n.a>0?'♯':n.a<0?'♭':'');
+const midi=n=>12*(n.o+1)+SEMI[n.l]+n.a;
+function scale(t,mode,o=4){const out=[{l:t[0],a:t[1],o}];for(let i=0;i<7;i++){const p=out[i],l=(p.l+1)%7,oo=p.o+(l===0?1:0),target=midi(p)+PAT[mode][i];out.push({l,a:target-(12*(oo+1)+SEMI[l]),o:oo})}return out}
+function at(sc,idx){const b=sc[((idx%7)+7)%7];return {l:b.l,a:b.a,o:b.o+Math.floor(idx/7)}}
+function sigOf(sc){const s=sc.slice(0,7).filter(n=>n.a!==0);const sharp=s.some(n=>n.a>0);const ord=sharp?SH_ORDER:FL_ORDER;return s.sort((x,y)=>ord.indexOf(x.l)-ord.indexOf(y.l)).map(n=>({l:n.l,a:n.a}))}
+function vfKey(sig){if(!sig.length)return 'C';return sig[0].a>0?['C','G','D','A'][sig.length]:['C','F','Bb','Eb'][sig.length]}
+function sigText(sig){return sig.length?sig.map(nm).join(', '):'geen ♯ of ♭'}
+function twinOf(t,mode){const sc=scale(t,mode);const n=mode==='ionisch'?sc[5]:sc[2];return {t:[n.l,n.a],mode:mode==='ionisch'?'aeolisch':'ionisch'}}
+const keyName=(t,mode)=>nm({l:t[0],a:t[1]})+' '+mode;
+const randKey=(need)=>{let m,t;do{m=rnd(['ionisch','aeolisch']);t=rnd(TON[m])}while(need&&!sigOf(scale(t,m)).length);return {t,m}};
+const SIGN_POS={'3,1':'op de bovenste lijn (fa)','0,1':'in de derde tussenruimte (do)','4,1':'boven de notenbalk (sol)','6,-1':'op de middelste lijn (si)','2,-1':'in de bovenste tussenruimte (mi)','5,-1':'in de tweede tussenruimte (la)'};
+
+/* ---------- score ---------- */
+let good=0,total=0;
+function tally(ok){total++;if(ok)good++;document.getElementById('score').textContent=`Juist: ${good} van ${total}`}
+
+/* ---------- klank ---------- */
+let AC=null;
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(m,t0,d){const c=AC,f=440*Math.pow(2,(m-69)/12),g=c.createGain();g.connect(c.destination);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.28,t0+.015);g.gain.exponentialRampToValueAtTime(.06,t0+Math.min(d,.5));g.gain.exponentialRampToValueAtTime(.0005,t0+d+.25);
+ [['triangle',1,1],['sine',2,.35],['sine',3,.12]].forEach(([ty,mul,v])=>{const o=c.createOscillator(),gg=c.createGain();o.type=ty;o.frequency.value=f*mul;gg.gain.value=v;o.connect(gg);gg.connect(g);o.start(t0);o.stop(t0+d+.3)})}
+let playing=0;
+function play(seq,beat=.55){const c=ac();if(!c)return;const id=++playing;let t=c.currentTime+.08;seq.forEach(([m,b])=>{if(id===playing)tone(m,t,b*beat*.95);t+=b*beat})}
+
+/* ---------- notenbalk (VexFlow) ---------- */
+const DUR={q:1,h:2,w:4};
+function inkColor(){return '#1b2432'}
+function staff(el,measures,{key=null,time=null,acc=false}={}){
+ const W=el.clientWidth?Math.max(400,Math.min(720,Math.round(el.clientWidth*1.2))):720,H=150;el.innerHTML='';const VF=Vex.Flow;
+ const r=new VF.Renderer(el,VF.Renderer.Backends.SVG);r.resize(W,H);const ctx=r.getContext();ctx.setFillStyle(inkColor());ctx.setStrokeStyle(inkColor());
+ const extra=48+(key?vfKeyCount(key)*13+10:0)+(time?28:0),per=(W-20-extra)/Math.max(measures.length,1);let x=10;const pos=[];
+ measures.forEach((m,i)=>{const st=new VF.Stave(x,22,per+(i===0?extra:0));if(i===0){st.addClef('treble');if(key)st.addKeySignature(key);if(time)st.addTimeSignature(time)}if(i===measures.length-1)st.setEndBarType(VF.Barline.type.END);st.setContext(ctx).draw();x+=per+(i===0?extra:0);
+  if(!m.length)return;
+  const notes=m.map(o=>{const sn=new VF.StaveNote({clef:'treble',keys:[EN[o.n.l]+'/'+o.n.o],duration:o.d,auto_stem:true});if(acc&&o.n.a)sn.addAccidental(0,new VF.Accidental(o.n.a>0?'#':'b'));return sn});
+  const v=new VF.Voice({num_beats:m.reduce((s,o)=>s+DUR[o.d],0),beat_value:4});v.setMode(VF.Voice.Mode.SOFT);v.addTickables(notes);new VF.Formatter().joinVoices([v]).formatToStave([v],st);v.draw(ctx,st);
+  notes.forEach(sn=>{let cx;try{cx=(sn.getNoteHeadBeginX()+sn.getNoteHeadEndX())/2}catch(e){cx=sn.getAbsoluteX()+6}pos.push({x:cx,y:sn.getYs()[0],bottom:st.getBottomY()})})});
+ const svg=el.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.removeAttribute('width');svg.removeAttribute('height');svg.style.width='100%';svg.style.height='auto';
+ return {svg,pos};
+}
+function vfKeyCount(k){return {C:0,G:1,D:2,A:3,F:1,Bb:2,Eb:3}[k]||0}
+const NS='http://www.w3.org/2000/svg';
+function svgEl(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+function mark(svg,p,color,dash){return svgEl('ellipse',{cx:p.x,cy:p.y,rx:12,ry:10,fill:'none',stroke:color,'stroke-width':2.5,'stroke-dasharray':dash?'4 3':'none'},svg)}
+function label(svg,x,y,txt,color){const t=svgEl('text',{x,y,'text-anchor':'middle','font-size':15,'font-family':'Atkinson Hyperlegible, sans-serif','font-weight':700,fill:color},svg);t.textContent=txt;return t}
+
+/* ---------- hulp ---------- */
+const $=(c,s)=>c.querySelector(s), $$=(c,s)=>[...c.querySelectorAll(s)];
+function fb(el,ok,title,html){el.className='fb '+(ok?'ok':'bad');el.innerHTML=`<b class="t">${ok?'✓ ':'✗ '}${title}</b>${html||''}`}
+function clearFb(el){el.className='fb';el.innerHTML=''}
+function fillTonic(sel){sel.innerHTML='<option value="">grondtoon…</option>'+['do','re','mi','fa','sol','la','si','si♭','fa♯'].map(n=>`<option>${n}</option>`).join('')}
+
+/* melodie: 3 maten (4 + 4 + q q h), eindigt op de grondtoon */
+function melody(sc){for(let k=0;k<800;k++){const idx=[rnd([0,2,4])];while(idx.length<10){const s=rnd([-2,-1,-1,1,1,2]);idx.push(idx[idx.length-1]+s)}
+  const last=idx[9],end=Math.abs(last)<=Math.abs(last-7)?0:7;if(Math.abs(last-end)>2||last===end)continue;idx.push(end);
+  const ns=idx.map(i=>at(sc,i));if(ns.some(n=>midi(n)<60||midi(n)>81))continue;
+  const alt=ns.filter(n=>n.a!==0);if(alt.length<2||alt.length>5)continue;
+  const octs=new Set(alt.map(n=>n.l+'/'+n.o));if(k<500&&!(octs.size>=2))continue;
+  return ns}return null}
+function measuresOf(ns){const d=['q','q','q','q','q','q','q','q','q','q','h'];const ms=[[],[],[]];ns.forEach((n,i)=>ms[i<4?0:i<8?1:2].push({n,d:d[i]}));return ms}
+function seqOf(ns,flat){return ns.map((n,i)=>[midi(flat?{...n,a:0}:n),i===ns.length-1?2:1])}
+
+/* ===== 1a ionisch of aeolisch ===== */
+{const C=document.getElementById('c1a'),F=$(C,'.fb');let s;
+ const FR={stijgend:{name:'een stijgende toonladder',idx:[0,1,2,3,4,5,6,7],d:[1,1,1,1,1,1,1,2]},dalend:{name:'een dalende toonladder',idx:[7,6,5,4,3,2,1,0],d:[1,1,1,1,1,1,1,2]},
+  jacob:{name:'"Broeder Jacob"',idx:[0,1,2,0,0,1,2,0,2,3,4,2,3,4,4,5,4,3,2,0],d:[1,1,1,1,1,1,1,1,1,1,2,1,1,2,.5,.5,.5,.5,1,1]},
+  kort:{name:'"Altijd is Kortjakje ziek"',idx:[0,0,4,4,5,5,4,3,3,2,2,1,1,0],d:[1,1,1,1,1,1,2,1,1,1,1,1,1,2]}};
+ const seq=(t,m,f)=>{const sc=scale(t,m,t[0]>=5?3:4);return FR[f].idx.map((x,i)=>[midi(at(sc,x)),FR[f].d[i]])};
+ function nw(){const m=rnd(['ionisch','aeolisch']);s={m,t:rnd(TON[m]),f:rnd(Object.keys(FR)),done:false};clearFb(F);$$(C,'[data-a=ans]').forEach(b=>{b.disabled=false;b.classList.remove('on')})}
+ C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='play')play(seq(s.t,s.m,s.f));
+  if(a==='new')nw();
+  if(a==='cmp')play(seq(s.t,b.dataset.v,s.f));
+  if(a==='ans'&&!s.done){s.done=true;b.classList.add('on');$$(C,'[data-a=ans]').forEach(x=>x.disabled=true);const ok=b.dataset.v===s.m;tally(ok);
+   const what=`Je hoorde ${FR[s.f].name} in <b>${keyName(s.t,s.m)}</b>.`;
+   const cmp=`<div class="row"><button class="play" data-a="cmp" data-v="ionisch">▶ zo klinkt het ionisch</button><button class="play" data-a="cmp" data-v="aeolisch">▶ zo klinkt het aeolisch</button></div>`;
+   if(ok)fb(F,true,'Juist!',`${what} Vergelijk gerust nog eens de twee versies:${cmp}`);
+   else fb(F,false,`Niet juist: het was ${s.m}.`,`${what} Bij aeolisch liggen trap 3, 6 en 7 een halve toon lager dan bij ionisch. Vooral trap 3 hoor je goed: die maakt aeolisch donkerder, ionisch klinkt helder. Luister naar beide versies en let op de derde noot boven de grondtoon:${cmp}`)}});
+ nw()}
+
+/* ===== 1b voortekening op gehoor ===== */
+{const C=document.getElementById('c1b'),F=$(C,'.fb'),S=$(C,'.staff');let s;
+ function nw(){let k,ns;do{k=randKey(true);ns=melody(scale(k.t,k.m))}while(!ns);s={k,ns,right:rnd([1,2]),done:false};const r=staff(S,measuresOf(ns),{key:vfKey(sigOf(scale(k.t,k.m))),time:'4/4'});s.r=r;clearFb(F);$$(C,'[data-a=ans]').forEach(b=>{b.disabled=false;b.classList.remove('on')})}
+ C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='v1'||a==='v2'){const v=+a[1];play(seqOf(s.ns,v!==s.right),.5)}
+  if(a==='new')nw();
+  if(a==='ans'&&!s.done){s.done=true;b.classList.add('on');$$(C,'[data-a=ans]').forEach(x=>x.disabled=true);const ok=+b.dataset.v===s.right;tally(ok);
+   s.ns.forEach((n,i)=>{if(n.a)mark(s.r.svg,s.r.pos[i],'#c23a2b')});
+   const sig=sigOf(scale(s.k.t,s.k.m)),wrong=3-s.right;
+   const ex=`De voortekening is <b>${sigText(sig)}</b>. In versie ${wrong} klonk ${sig.map(n=>NAMES[n.l]).join(' en ')} zonder ${sig[0].a>0?'♯':'♭'}. Op de rood omcirkelde noten hoor je het verschil.`;
+   if(ok)fb(F,true,`Juist: versie ${s.right} klopt.`,ex);else fb(F,false,`Niet juist: versie ${s.right} klopt.`,ex+' Beluister de twee versies nog eens en volg de rode noten mee.')}});
+ nw()}
+
+/* ===== 2 patroon ===== */
+{const C=document.getElementById('c2'),F=$(C,'.fb'),P=$(C,'.pat');let s;
+ function nw(){const k=randKey(false);s={k,v:Array(7).fill(null)};const sc=scale(k.t,k.m);
+  $(C,'.q').innerHTML=`Vul het patroon in voor <b>${keyName(k.t,k.m)}</b>: ${sc.map(nm).join(' – ')}`;
+  P.innerHTML=sc.map((n,i)=>`<span class="tr" title="${nm(n)}">${i+1}</span>`+(i<7?`<button data-a="g" data-i="${i}" aria-label="stap ${i+1} naar ${i+2}">?</button>`:'')).join('');clearFb(F)}
+ C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='g'){const i=+b.dataset.i;s.v[i]=s.v[i]===1?.5:1;b.textContent=s.v[i]===1?'1':'½';b.className=''}
+  if(a==='new')nw();
+  if(a==='check'){if(s.v.includes(null)){fb(F,false,'Nog niet klaar','Vul eerst alle zeven vakjes in.');return}
+   const sc=scale(s.k.t,s.k.m),want=PAT[s.k.m].map(x=>x/2),errs=[];
+   $$(P,'button').forEach((bt,i)=>{const ok=s.v[i]===want[i];bt.className=ok?'good':'wrong';if(!ok)errs.push(`Trap ${i+1}–${i+2} (${nm(sc[i])}–${nm(sc[i+1])}): dat is een ${want[i]===1?'hele':'halve'} toon.`)});
+   const ok=!errs.length;tally(ok);const rule=`<div class="rule">Ionisch: 1 – 1 – ½ – 1 – 1 – 1 – ½ (halve tonen op trap 3–4 en 7–8).<br>Aeolisch: 1 – ½ – 1 – 1 – ½ – 1 – 1 (halve tonen op trap 2–3 en 5–6).</div>`;
+   if(ok)fb(F,true,'Juist!',`Bij ${s.k.m} liggen de halve tonen op trap ${HALF[s.k.m].map(i=>`${i+1}–${i+2}`).join(' en ')}.`);
+   else fb(F,false,'Nog niet helemaal.',`<ul>${errs.map(x=>`<li>${x}</li>`).join('')}</ul>Het patroon hangt enkel af van ionisch of aeolisch, niet van de grondtoon.${rule}Tip: bij de witte toetsen liggen de halve tonen tussen mi–fa en si–do. In do ionisch is dat trap 3–4 en 7–8, in la aeolisch trap 2–3 en 5–6.`)}});
+ nw()}
+
+/* ===== 3 klavier ===== */
+{const C=document.getElementById('c3'),FA=$(C,'[data-f=a]'),FB=$(C,'[data-f=b]'),FC=$(C,'[data-f=c]'),PI=$(C,'.piano');let s;
+ const LOW=60,WHITE=[];for(let o=4;o<=6;o++)for(let l=0;l<7;l++){if(o===6&&l>0)break;WHITE.push({l,o})}
+ const KW=40,KH=150;
+ function draw(){let h=`<svg viewBox="0 0 ${WHITE.length*KW+2} ${KH+30}" role="group" aria-label="klavier">`;
+  WHITE.forEach((w,i)=>{const m=midi({...w,a:0});h+=`<rect class="hit" tabindex="0" data-m="${m}" x="${i*KW+1}" y="1" width="${KW-2}" height="${KH}" rx="4" fill="#fff" stroke="#7a8696"/>`;if(w.l===0)h+=`<text x="${i*KW+KW/2}" y="${KH-10}" text-anchor="middle" font-size="12" fill="#7a8696">do</text>`});
+  WHITE.forEach((w,i)=>{if([0,1,3,4,5].includes(w.l)&&i<WHITE.length-1){const m=midi({...w,a:0})+1;h+=`<rect class="hit" tabindex="0" data-m="${m}" x="${i*KW+KW-12}" y="1" width="24" height="${KH*.62}" rx="3" fill="#1b2432"/>`}});
+  h+=`<g class="lab"></g></svg>`;PI.innerHTML=h}
+ function labels(res){const g=$(PI,'.lab');g.innerHTML='';s.picks.forEach((m,i)=>{const r=$(PI,`rect[data-m="${m}"]`);const x=+r.getAttribute('x')+(+r.getAttribute('width'))/2,black=r.getAttribute('fill')==='#1b2432';const y=black?KH*.62-14:KH-34+(0);
+  const col=res?(res[i]?'#3f6b1f':'#c23a2b'):'#2f7fa8';svgEl('circle',{cx:x,cy:y-5,r:12,fill:col},g);const t=svgEl('text',{x,y:y,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#fff'},g);t.textContent=i+1});
+  $(C,'[data-a=check]').disabled=s.picks.length!==8||s.checked}
+ function nw(){const k=randKey(false);s={k,sc:scale(k.t,k.m),picks:[],checked:false};$(C,'.q').innerHTML=`Duid <b>${keyName(k.t,k.m)}</b> aan op het klavier.`;draw();labels();clearFb(FA);clearFb(FB);clearFb(FC);$(C,'.part2').hidden=true;$(C,'.part3').hidden=true}
+ PI.addEventListener('click',e=>{const r=e.target.closest('rect.hit');if(!r||s.checked||s.picks.length>=8)return;const m=+r.dataset.m;ac();play([[m,1]]);s.picks.push(m);labels()});
+ PI.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('rect.hit')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+ function part2(){const blacks=s.sc.slice(0,7).map((n,i)=>({n,i})).filter(x=>x.n.a!==0);
+  if(!blacks.length){part3();return}
+  const x=rnd(blacks),n=x.n,alt=n.a<0?{l:(n.l+6)%7,a:1}:{l:(n.l+1)%7,a:-1};s.p2={x,alt};
+  $(C,'.p2q').innerHTML=`Trap ${x.i+1} is een zwarte toets. Hoe heet die noot in <b>${keyName(s.k.t,s.k.m)}</b>?`;
+  $(C,'.p2').innerHTML=[n,alt].sort(()=>Math.random()-.5).map(v=>`<button data-a="p2" data-v="${nm(v)}">${nm(v)}</button>`).join('');$(C,'.part2').hidden=false}
+ function part3(){const tw=twinOf(s.k.t,s.k.m);const opts=new Set([keyName(tw.t,tw.mode)]);const other=tw.mode;
+  opts.add(nm({l:s.k.t[0],a:s.k.t[1]})+' '+other);const sc=s.sc;[sc[1],sc[3],sc[4],sc[5],sc[2]].forEach(n=>{if(opts.size<4)opts.add(nm(n)+' '+other)});
+  s.p3=keyName(tw.t,tw.mode);const kn=keyName(s.k.t,s.k.m);$(C,'.p3q').innerHTML=`${kn[0].toUpperCase()+kn.slice(1)} is de tweeling van welke ${other} toonladder?`;
+  $(C,'.p3').innerHTML=[...opts].sort(()=>Math.random()-.5).map(v=>`<button data-a="p3" data-v="${v}">${v}</button>`).join('');$(C,'.part3').hidden=false}
+ C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='new')nw();
+  if(a==='undo'&&!s.checked){s.picks.pop();labels()}
+  if(a==='reset'&&!s.checked){s.picks=[];labels();clearFb(FA)}
+  if(a==='hear')play(s.picks.map((m,i)=>[m,i===7?2:1]),.45);
+  if(a==='check'){s.checked=true;const want=s.sc.map(midi),shift=s.picks[0]-want[0];
+   if(shift%12!==0){labels(s.picks.map(()=>false));tally(false);fb(FA,false,'Je begon op de verkeerde toets.',`Trap 1 is de grondtoon: <b>${nm(s.sc[0])}</b>. Klik "Opnieuw proberen" en begin op ${nm(s.sc[0])}.<div class="row"><button data-a="retry">Opnieuw proberen</button></div>`);return}
+   const res=s.picks.map((m,i)=>m-shift===want[i]);labels(res);const errs=[];
+   res.forEach((ok,i)=>{if(ok||i===0)return;const step=PAT[s.k.m][i-1];errs.push(`Trap ${i+1} moet <b>${nm(s.sc[i])}</b> zijn: van trap ${i} naar trap ${i+1} is een ${step===1?'halve toon (de toets er vlak naast)':'hele toon (er zit één toets tussen)'}.`)});
+   const ok=!errs.length;tally(ok);
+   if(ok){fb(FA,true,'Juist!',`${keyName(s.k.t,s.k.m)}: ${s.sc.map(nm).join(' – ')}.`);part2()}
+   else fb(FA,false,'Nog niet helemaal.',`<ul>${errs.map(x=>`<li>${x}</li>`).join('')}</ul>Zeg het patroon hardop terwijl je telt: ${s.k.m==='ionisch'?'1 – 1 – ½ – 1 – 1 – 1 – ½':'1 – ½ – 1 – 1 – ½ – 1 – 1'}. Een halve toon is het kleinste stapje op het klavier, wit of zwart.<div class="row"><button data-a="retry">Opnieuw proberen</button><button class="play" data-a="hearright">▶ Zo klinkt het juist</button></div>`)}
+  if(a==='retry'){s.picks=[];s.checked=false;labels();clearFb(FA)}
+  if(a==='hearright')play(s.sc.map((n,i)=>[midi(n),i===7?2:1]),.45);
+  if(a==='p2'&&!s.p2.done){s.p2.done=true;$$(C,'[data-a=p2]').forEach(x=>x.disabled=true);b.classList.add('on');const n=s.p2.x.n,ok=b.dataset.v===nm(n);tally(ok);
+   const used=NAMES[s.p2.alt.l],ex=`Elke notennaam komt één keer voor in een toonladder. ${used[0].toUpperCase()+used.slice(1)} zit al in ${keyName(s.k.t,s.k.m)}, dus deze zwarte toets heet <b>${nm(n)}</b> en niet ${nm(s.p2.alt)}.`;
+   fb(FB,ok,ok?'Juist!':'Niet juist.',ex);part3()}
+  if(a==='p3'&&!s.p3done){s.p3done=true;$$(C,'[data-a=p3]').forEach(x=>x.disabled=true);b.classList.add('on');const ok=b.dataset.v===s.p3;tally(ok);
+   const ex=`Tweelingen gebruiken dezelfde toetsen en hebben dezelfde voortekening. ${s.k.m==='ionisch'?`De aeolische tweeling begint op trap 6 van de ionische toonladder: trap 6 van ${keyName(s.k.t,s.k.m)} is ${nm(s.sc[5])}.`:`De ionische tweeling begint op trap 3 van de aeolische toonladder: trap 3 van ${keyName(s.k.t,s.k.m)} is ${nm(s.sc[2])}.`} Dus: <b>${s.p3}</b>.`;
+   fb(FC,ok,ok?'Juist!':'Niet juist.',ex)}});
+ nw()}
+
+/* ===== 4 voortekening: knoppen ===== */
+const SIGNS=[{l:3,a:1},{l:0,a:1},{l:4,a:1},{l:6,a:-1},{l:2,a:-1},{l:5,a:-1}];
+function sigButtons(row){row.innerHTML=SIGNS.map((n,i)=>`<button data-a="sg" data-i="${i}" aria-pressed="false">${nm(n)}</button>`).join('')}
+function picked(row){return $$(row,'button.on').map(b=>SIGNS[+b.dataset.i])}
+function sigFeedback(sig,got){const key=n=>n.l+','+n.a,w=new Set(sig.map(key)),g=new Set(got.map(key));const miss=sig.filter(n=>!g.has(key(n))),extra=got.filter(n=>!w.has(key(n)));return {ok:!miss.length&&!extra.length,miss,extra}}
+
+/* 4a */
+{const C=document.getElementById('c4a'),F=$(C,'.fb'),S=$(C,'.staff'),R=$(C,'.sig');let s;
+ function nw(){const opts=[[{l:3,a:1}],[{l:3,a:1},{l:0,a:1}],[{l:6,a:-1}],[{l:6,a:-1},{l:2,a:-1}]];let sig;do{sig=rnd(opts)}while(s&&s.sig===sig);s={sig,done:false};staff(S,[[]],{key:vfKey(sig)});sigButtons(R);clearFb(F)}
+ C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='sg'&&!s.done){b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))}
+  if(a==='new')nw();
+  if(a==='check'&&!s.done){s.done=true;const r=sigFeedback(s.sig,picked(R));tally(r.ok);const pos=s.sig.map(n=>`<li>de ${n.a>0?'♯':'♭'} ${SIGN_POS[n.l+','+n.a]} → <b>${nm(n)}</b></li>`).join('');
+   const ord=s.sig[0].a>0?'Volgorde van de kruisen: fa – do – sol.':'Volgorde van de mollen: si – mi – la.';
+   if(r.ok)fb(F,true,`Juist: ${sigText(s.sig)}.`,`<ul>${pos}</ul>`);
+   else fb(F,false,`Niet juist: het is ${sigText(s.sig)}.`,`<ul>${pos}</ul>${r.extra.length?`${r.extra.map(nm).join(', ')} hoort er niet bij: dat teken staat niet in de voortekening. `:''}Kijk op welke lijn of in welke tussenruimte elk teken staat: die noot verandert. ${ord} Bij ${s.sig.length} ${s.sig[0].a>0?'kruis'+(s.sig.length>1?'en':''):'mol'+(s.sig.length>1?'len':'')} neem je er dus de eerste ${s.sig.length}.`)}});
+ nw()}
+
+/* 4b */
+{const C=document.getElementById('c4b'),F=$(C,'.fb'),S=$(C,'.staff');let s;
+ fillTonic($(C,'.g'));
+ function nw(){let k,ns;do{k=randKey(true);ns=melody(scale(k.t,k.m))}while(!ns);const sig=sigOf(scale(k.t,k.m));s={k,ns,sig,sel:new Set(),done:false};const r=staff(S,measuresOf(ns),{key:vfKey(sig),time:'4/4'});s.r=r;
+  s.marks=r.pos.map((p,i)=>{const e=svgEl('ellipse',{cx:p.x,cy:p.y,rx:13,ry:11,fill:'transparent',stroke:'transparent','stroke-width':2.5,class:'hit',tabindex:0,'data-i':i,'aria-label':'noot '+(i+1)},r.svg);return e});
+  $(C,'.g').value='';$(C,'.m').value='';clearFb(F)}
+ S.addEventListener('click',e=>{const el=e.target.closest('ellipse.hit');if(!el||s.done)return;const i=+el.dataset.i;if(s.sel.has(i)){s.sel.delete(i);el.setAttribute('stroke','transparent')}else{s.sel.add(i);el.setAttribute('stroke','#2f7fa8')}});
+ S.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('ellipse.hit')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+ C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='new')nw();
+  if(a==='play')play(seqOf(s.ns,false),.5);
+  if(a==='check'&&!s.done){const g=$(C,'.g').value,m=$(C,'.m').value;if(!g||!m){fb(F,false,'Nog niet klaar','Kies ook de grondtoon en ionisch of aeolisch.');return}s.done=true;
+   const out=[];let okN=true;
+   s.ns.forEach((n,i)=>{const want=n.a!==0,has=s.sel.has(i),el=s.marks[i];
+    if(want&&has)el.setAttribute('stroke','#3f6b1f');
+    else if(want&&!has){okN=false;el.setAttribute('stroke','#d89214');el.setAttribute('stroke-dasharray','4 3');const other=s.ns.some((x,j)=>j!==i&&s.sel.has(j)&&x.l===n.l);out.push(other?`Je vergat een ${nm(n)} in een andere hoogte (oranje). Het teken in de voortekening geldt voor ${NAMES[n.l]} in élke hoogte.`:`Je vergat ${nm(n)} (oranje): ${NAMES[n.l]} staat in de voortekening.`)}
+    else if(!want&&has){okN=false;el.setAttribute('stroke','#c23a2b');out.push(`${NAMES[n.l]} (rood) verandert niet: die noot staat niet in de voortekening.`)}});
+   const key=keyName(s.k.t,s.k.m),tw=twinOf(s.k.t,s.k.m),okK=g===nm({l:s.k.t[0],a:s.k.t[1]})&&m===s.k.m;tally(okN);tally(okK);
+   const last=s.ns[s.ns.length-1];let kx;
+   if(okK)kx=`Toonaard juist: <b>${key}</b>.`;
+   else if(g===nm({l:tw.t[0],a:tw.t[1]})&&m===tw.mode)kx=`Toonaard: je las de voortekening goed (${sigText(s.sig)} hoort bij ${keyName(tw.t,tw.mode)} én bij ${key}), maar kijk naar de laatste noot: de melodie eindigt op <b>${nm(last)}</b>. Dus: <b>${key}</b>.`;
+   else kx=`Toonaard: het is <b>${key}</b>. ${sigText(s.sig)} hoort bij twee tweelingen: ${keyName(tw.t,tw.mode)} en ${key}. De laatste noot is ${nm(last)}: dat is de grondtoon.`;
+   const nx=okN?'Alle noten die veranderen, heb je gevonden (groen).':`<ul>${[...new Set(out)].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+   fb(F,okN&&okK,okN&&okK?'Alles juist!':'Bijna: lees de uitleg.',`${nx}<p style="margin:.4em 0 0">${kx}</p>`)}});
+ nw()}
+
+/* 4c */
+{const C=document.getElementById('c4c'),F=$(C,'.fb'),R=$(C,'.sig');let s;
+ function nw(){const k=randKey(Math.random()<.85);s={k,sc:scale(k.t,k.m),done:false};$(C,'.q').innerHTML=`Duid de voortekening aan van <b>${keyName(k.t,k.m)}</b>.`;sigButtons(R);clearFb(F)}
+ C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='sg'&&!s.done){b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))}
+  if(a==='none'&&!s.done)$$(R,'button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+  if(a==='new')nw();
+  if(a==='check'&&!s.done){s.done=true;const sig=sigOf(s.sc),r=sigFeedback(sig,picked(R));tally(r.ok);const tw=twinOf(s.k.t,s.k.m);
+   const ex=`Schrijf de toonladder uit met het patroon: <b>${s.sc.map(nm).join(' – ')}</b>. De noten met een ♯ of ♭ vormen de voortekening: <b>${sigText(sig)}</b>. Je kan ook denken aan de tweeling: ${keyName(tw.t,tw.mode)} heeft dezelfde voortekening.`;
+   fb(F,r.ok,r.ok?'Juist!':'Niet juist.',ex)}});
+ nw()}
+
+/* ===== 5 notenschrift ===== */
+{const C=document.getElementById('c5'),F=$(C,'.fb'),S=$(C,'.staff'),G=$(C,'.gaps');let s;
+ fillTonic($(C,'.g'));
+ function nw(){const k=randKey(false),down=Math.random()<.5;let sc=scale(k.t,k.m,k.t[0]>=5?3:4);if(k.t[0]>=5&&!down)sc=scale(k.t,k.m,4);
+  if(midi(sc[7])>84)sc=scale(k.t,k.m,3);s={k,sc,down,done:false};const ns=down?[...sc].reverse():sc;staff(S,[ns.map(n=>({n,d:'w'}))],{acc:true});
+  $(C,'.dir').textContent=down?'Deze toonladder daalt.':'Deze toonladder stijgt.';
+  G.innerHTML=[0,1,2,3,4,5,6].map(i=>`<button data-a="gp" data-i="${i}">${i+1}–${i+2}</button>`).join('');$(C,'.g').value='';$(C,'.m').value='';clearFb(F)}
+ C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='new')nw();
+  if(a==='play'){const ns=s.down?[...s.sc].reverse():s.sc;play(ns.map((n,i)=>[midi(n),i===7?2:1]),.45)}
+  if(a==='gp'&&!s.done){b.classList.toggle('on')}
+  if(a==='check'&&!s.done){const g=$(C,'.g').value,m=$(C,'.m').value,gp=$$(G,'button.on').map(x=>+x.dataset.i);
+   if(!g||!m||gp.length!==2){fb(F,false,'Nog niet klaar','Kies de grondtoon, ionisch of aeolisch, en precies twee plaatsen voor de halve tonen.');return}
+   s.done=true;const okG=g===nm(s.sc[0]),okM=m===s.k.m,want=HALF[s.k.m],okH=gp.length===2&&want.every(i=>gp.includes(i));tally(okG&&okM);tally(okH);
+   $$(G,'button').forEach(x=>{const i=+x.dataset.i;if(want.includes(i))x.style.borderColor='var(--ok)';else if(x.classList.contains('on'))x.style.borderColor='var(--bad)'});
+   const out=[];
+   if(!okG)out.push(`Grondtoon: trap 1 is de ${s.down?'onderste (laatste)':'eerste'} noot: <b>${nm(s.sc[0])}</b>.${s.sc[0].a?` Let op het ${s.sc[0].a>0?'♯':'♭'} bij de noot.`:''}`);
+   if(!okM)out.push(`Ionisch of aeolisch: kijk waar de halve tonen liggen. Hier liggen ze op trap ${want.map(i=>`${i+1}–${i+2}`).join(' en ')}, dus ${s.k.m}.`);
+   if(!okH)out.push(`Halve tonen: ${want.map(i=>`trap ${i+1}–${i+2} (${nm(s.sc[i])}–${nm(s.sc[i+1])})`).join(' en ')}. Tel de trappen vanaf de grondtoon, ook als de toonladder daalt. Een halve toon is mi–fa, si–do, of een stap met ♯ of ♭ zoals ${nm(s.sc[want[0]])}–${nm(s.sc[want[0]+1])}.`);
+   const all=okG&&okM&&okH;fb(F,all,all?`Juist: ${keyName(s.k.t,s.k.m)}.`:`Het is ${keyName(s.k.t,s.k.m)}.`,all?`Halve tonen op trap ${want.map(i=>`${i+1}–${i+2}`).join(' en ')}.`:`<ul>${out.map(x=>`<li>${x}</li>`).join('')}</ul>`)}});
+ nw()}
+
+/* ===== 6 begrippen ===== */
+{const C=document.getElementById('c6'),L=$(C,'.list');
+ const BANK=[
+ ['In een ionische toonladder liggen de halve tonen tussen trap 3–4 en trap 7–8.',1,'Het patroon van ionisch is 1 – 1 – ½ – 1 – 1 – 1 – ½.'],
+ ['In een aeolische toonladder liggen de halve tonen tussen trap 3–4 en trap 7–8.',0,'Bij aeolisch liggen ze tussen trap 2–3 en 5–6: 1 – ½ – 1 – 1 – ½ – 1 – 1.'],
+ ['Een ♯ in de voortekening geldt enkel voor de noot in die ene hoogte.',0,'Een teken in de voortekening geldt voor die noot in elke hoogte.'],
+ ['Een voortekening geldt voor het hele stuk.',1,'Daarom zet je ze één keer vooraan, op elke notenbalk opnieuw.'],
+ ['Sol ionisch en mi aeolisch hebben dezelfde voortekening.',1,'Het zijn tweelingen: allebei één ♯ (fa♯).'],
+ ['Fa ionisch en re aeolisch hebben dezelfde voortekening.',1,'Het zijn tweelingen: allebei één ♭ (si♭).'],
+ ['Re ionisch en re aeolisch hebben dezelfde voortekening.',0,'Re ionisch heeft fa♯ en do♯; re aeolisch heeft si♭. Dezelfde grondtoon betekent niet dezelfde voortekening.'],
+ ['De kruisen in een voortekening staan in de volgorde fa – do – sol.',1,'Eerst fa♯, dan do♯, dan sol♯.'],
+ ['De mollen in een voortekening staan in de volgorde mi – si – la.',0,'De volgorde is si – mi – la: eerst si♭, dan mi♭.'],
+ ['Tussen mi en fa ligt een hele toon.',0,'Tussen mi en fa zit geen zwarte toets: het is een halve toon. Net als tussen si en do.'],
+ ['Tussen si en do ligt een halve toon.',1,'Er zit geen zwarte toets tussen si en do.'],
+ ['Een hele toon bestaat uit twee halve tonen.',1,'Op het klavier zit er bij een hele toon één toets tussen.'],
+ ['In si♭ ionisch schrijf je re♯ en niet mi♭.',0,'Elke notennaam komt één keer voor. Re zit al in de toonladder, dus het is mi♭.'],
+ ['Aeolisch klinkt meestal donkerder dan ionisch.',1,'Trap 3, 6 en 7 liggen bij aeolisch een halve toon lager.'],
+ ['De aeolische tweeling van een ionische toonladder begint op trap 6.',1,'Bv. trap 6 van do ionisch is la: la aeolisch.'],
+ ['De toonaard van een melodie vind je met de voortekening en de laatste noot.',1,'De voortekening geeft twee tweelingen; de slotnoot (grondtoon) beslist.'],
+ ['Een melodie met 2♯ in de voortekening staat altijd in re ionisch.',0,'2♯ hoort bij re ionisch én bij si aeolisch. Kijk naar de laatste noot.'],
+ ['Een toonladder heeft acht noten: trap 8 is dezelfde noot als trap 1, een octaaf hoger.',1,'Daarom tel je van trap 1 tot trap 8.']];
+ function nw(){const pick=[...BANK].sort(()=>Math.random()-.5).slice(0,3);L.innerHTML=pick.map((q,i)=>`<div class="tf" data-k="${BANK.indexOf(q)}"><span>${q[0]}</span><span class="row" style="margin:0"><button data-a="tf" data-v="1">juist</button><button data-a="tf" data-v="0">fout</button></span><div class="ex"></div></div>`).join('')}
+ C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='new')nw();
+  if(a==='tf'){const row=b.closest('.tf');if(row.dataset.done)return;row.dataset.done=1;const q=BANK[+row.dataset.k],ok=+b.dataset.v===q[1];tally(ok);$$(row,'button').forEach(x=>x.disabled=true);b.classList.add('on');const ex=$(row,'.ex');ex.className='ex '+(ok?'ok':'bad');ex.innerHTML=`<b>${ok?'✓ Juist.':'✗ Niet juist: deze zin is '+(q[1]?'juist':'fout')+'.'}</b> ${q[2]}`}});
+ nw()}
+}
+</script>
+</body>
+</html>
