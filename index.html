@@ -5,19 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muziek oefeningen</title>
 <style>
-body{margin:0;font:17px/1.55 system-ui,sans-serif;background:#f6f8fa;color:#1b2432}
+/* Huisstijl Steinerschool Gent, zelfde kleuren als de oefenpagina's. Tekstkleuren zijn tinten die minstens 4.5:1 halen. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0f1620);--card:light-dark(#fff,#172230);--ink:light-dark(#1b2432,#e6edf5);--soft:light-dark(#5a6778,#9fb0c3);--line:light-dark(#d8dee6,#2b3a4d);--blue:light-dark(#2a6b8b,#7dbad8);--k1:light-dark(#b8412f,#f2796b);--k2:light-dark(#2a6b8b,#7dbad8)}
+body{margin:0;font:17px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink);border-top:8px solid;border-image:linear-gradient(90deg,#ed4f3f 0 16.67%,#5da6c8 0 33.33%,#d89214 0 50%,#4f5f26 0 66.67%,#99342b 0 83.33%,#6d556a 0) 1}
 main{max-width:720px;margin:0 auto;padding:40px 20px}
-h1{font-size:34px;margin:0 0 8px}
-p{color:#5a6778;margin:0 0 24px}
-a.card{display:block;background:#fff;border:1px solid #d8dee6;border-radius:12px;padding:16px 20px;margin-bottom:12px;color:#1b2432;text-decoration:none}
-a.card:hover,a.card:focus-visible{border-color:#2f7fa8;outline:none}
-a.card b{color:#2f7fa8;display:block;font-size:19px}
+h1{font-size:34px;margin:0 0 8px;color:var(--ink)}
+p{color:var(--soft);margin:0 0 24px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-left:6px solid #ed4f3f;border-radius:12px;padding:16px 20px;margin-bottom:12px;color:var(--ink);text-decoration:none}
+a.card:nth-of-type(2){border-left-color:#5da6c8}
+a.card:hover,a.card:focus-visible{border-color:var(--blue);outline:none}
+a.card b{color:var(--k1);display:block;font-size:19px}
+a.card:nth-of-type(2) b{color:var(--k2)}
 </style>
 </head>
 <body>
 <main>
   <h1>Muziek: online oefeningen</h1>
   <p>Kies een oefening. Elke oefening wordt meteen verbeterd.</p>
+  <a class="card" href="basistheorie-klas10/"><b>Klas 10 · Basistheorie</b>Van nul: noten lezen in sol- en fasleutel, klavier, maatsoorten, kruisen en mollen, intervallen en toonladders. Met uitleg, oefeningen en Test jezelf.</a>
   <a class="card" href="toonladders-klas10/"><b>Klas 10 · Toonladders</b>Oefenen voor de toets: luisteren, hele en halve tonen, klavier, voortekening, notenschrift en begrippen.</a>
 </main>
 </body>
